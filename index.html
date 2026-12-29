@@ -1024,7 +1024,7 @@
     </div>
   </main>
 
-  <!-- Live Delivery System View (Matches Delivery -repair.png reference) -->
+ <!-- Live Delivery System View (Matches Delivery -repair (3).png reference) -->
   <main id="delivery-view" class="hidden flex-1 w-full max-w-[1000px] mx-auto px-6 md:px-10 pt-10 md:pt-14 pb-24">
     <!-- Page Heading -->
     <h1 class="text-white font-bold text-xl sm:text-2xl text-center tracking-tight mb-12 sm:mb-14">
@@ -1033,10 +1033,12 @@
 
     <!-- Horizontal 3-Step Progress Tracker -->
     <div class="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-8 sm:gap-0 max-w-[820px] mx-auto mb-10">
-      <!-- Step 1: Booked -->
+      <!-- Step 1: Booked (Checkmark) -->
       <div class="flex flex-col items-center text-center shrink-0 w-36">
-        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#5EF452] text-[#071907] font-extrabold text-3xl sm:text-4xl flex items-center justify-center shadow-lg">
-          1
+        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#5EF452] text-[#071907] flex items-center justify-center shadow-lg">
+          <svg class="w-9 h-9 sm:w-11 sm:h-11" fill="none" stroke="currentColor" stroke-width="3.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
         </div>
         <p class="text-white font-bold text-base sm:text-lg mt-3">Booked</p>
         <p id="delivery-step1-time" class="text-white/90 text-xs font-semibold mt-0.5">Nov 10, 10 a.m.</p>
@@ -1067,9 +1069,10 @@
       </div>
     </div>
 
-    <!-- Static Status Pill Badge -->
-    <div class="flex justify-center mb-12">
-      <span class="inline-block bg-[#5EF452] text-[#071907] font-bold text-sm sm:text-base px-10 py-2 rounded-full shadow-md select-none">
+    <!-- Static Status Pill Badge (with dark dot) -->
+    <div class="flex justify-center mb-10">
+      <span class="inline-flex items-center gap-2.5 bg-[#5EF452] text-[#071907] font-bold text-sm sm:text-base px-8 py-2 rounded-full shadow-md select-none">
+        <span class="w-3.5 h-3.5 rounded-full bg-[#071907]"></span>
         Ready for PickUp
       </span>
     </div>
@@ -1079,7 +1082,7 @@
       Pick Up / Locker Info
     </h2>
 
-    <div class="bg-[#DCE0E8] text-[#090C30] rounded-2xl max-w-[600px] mx-auto p-8 sm:p-10 shadow-lg space-y-6">
+    <div class="bg-[#DCE0E8] text-[#090C30] rounded-2xl max-w-[600px] mx-auto p-8 sm:p-10 shadow-lg mb-7">
       <div class="space-y-4 text-sm sm:text-base">
         <div class="grid grid-cols-12 items-baseline gap-2">
           <span class="col-span-5 font-bold">Locker Assigned</span>
@@ -1097,16 +1100,68 @@
           <span id="delivery-pin-code" class="col-span-6 font-semibold tracking-wider">882157</span>
         </div>
       </div>
+    </div>
 
-      <div class="flex justify-center pt-3">
-        <button
-          type="button"
-          onclick="openHomeView(event)"
-          class="btn-buy font-bold text-sm sm:text-base px-10 py-2 rounded-full shadow-md"
-        >
-          Back to Home
-        </button>
+    <!-- Delivery Tracking Card -->
+    <div class="bg-[#DCE0E8] text-[#090C30] rounded-2xl max-w-[600px] mx-auto px-6 sm:px-8 pt-6 pb-8 shadow-lg mb-8">
+      <h2 class="font-bold text-lg sm:text-xl text-center tracking-tight mb-6">
+        Delivery Tracking
+      </h2>
+
+      <div class="relative space-y-7">
+        <!-- Vertical Green Connector Line -->
+        <div class="absolute left-[13px] top-4 bottom-4 w-0.5 bg-[#5EF452]"></div>
+
+        <!-- Timeline Item 1 -->
+        <div class="relative flex items-start gap-4">
+          <div class="relative z-10 shrink-0 w-7 h-7 rounded-full bg-[#5EF452] text-[#071907] flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <div class="text-xs sm:text-sm leading-snug pt-0.5">
+            <p class="font-bold">Nov 10 , 10.00 a.m. - Device packed &amp; confirmed</p>
+            <p class="text-[#090C30]/85 font-medium mt-0.5">Laptop inspection completed , secured in tamper-proof package</p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 2 -->
+        <div class="relative flex items-start gap-4">
+          <div class="relative z-10 shrink-0 w-7 h-7 rounded-full bg-[#5EF452] text-[#071907] flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <div class="text-xs sm:text-sm leading-snug pt-0.5">
+            <p class="font-bold">Nov 13 , 9.00 p.m. - Arrived at Kiosk A - 05</p>
+            <p class="text-[#090C30]/85 font-medium mt-0.5">Device safely placed in secure locker , ready for pickup</p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 3 -->
+        <div class="relative flex items-start gap-4">
+          <div class="relative z-10 shrink-0 w-7 h-7 rounded-full bg-[#5EF452] text-[#071907] flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <div class="text-xs sm:text-sm leading-snug pt-0.5">
+            <p class="font-bold">Nov 12 , 11.50 a.m. - Out of delivery</p>
+            <p class="text-[#090C30]/85 font-medium mt-0.5">Courier dispatched to TAR UMT Campus Kiosk</p>
+          </div>
+        </div>
       </div>
+    </div>
+
+    <!-- Back to Home Button (outside cards) -->
+    <div class="flex justify-center">
+      <button
+        type="button"
+        onclick="openHomeView(event)"
+        class="btn-buy font-bold text-sm sm:text-base px-10 py-2 rounded-full shadow-md"
+      >
+        Back to Home
+      </button>
     </div>
   </main>
 
